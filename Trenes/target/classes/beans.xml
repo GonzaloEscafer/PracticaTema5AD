@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="conductor" class="Tripulacion">
+        <constructor-arg name="nombreTripulacion" value="Manuel Manólez"/>
+        <constructor-arg name="cargo" value="conductor"/>
+    </bean>
+    <bean id="asistente" class="Tripulacion">
+        <constructor-arg name="nombreTripulacion" value="Pepe Pérez"/>
+        <constructor-arg name="cargo" value="asistente"/>
+    </bean>
+    <bean id="mozo" class="Tripulacion">
+        <constructor-arg name="nombreTripulacion" value="Luis Luisón"/>
+        <constructor-arg name="cargo" value="mozo"/>
+    </bean>
+
+    <bean id="p1" class="Pasajero">
+        <constructor-arg name="nombrePasajero" value="Gonzalo González"/>
+        <constructor-arg name="asientoPasajero" value="41"/>
+    </bean>
+    <bean id="p2" class="Pasajero">
+        <constructor-arg name="nombrePasajero" value="Juan Juánez"/>
+        <constructor-arg name="asientoPasajero" value="27"/>
+    </bean>
+    <bean id="p3" class="Pasajero">
+        <constructor-arg name="nombrePasajero" value="Elena Elenus"/>
+        <constructor-arg name="asientoPasajero" value="99"/>
+    </bean>
+
+    <bean id="Ave" class="Tren">
+        <constructor-arg name="modelo" value="Ave 14"/>
+        <constructor-arg name="numeroAsientosTren" value="100"/>
+        <constructor-arg name="tripulacion">
+            <list>
+                <ref bean="asistente"/>
+                <ref bean="mozo"/>
+                <ref bean="conductor"/>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <bean id="viaje" class="Viaje">
+        <constructor-arg name="nombreViaje" value="Ave Madrid"/>
+        <constructor-arg name="origen" value="Sevilla"/>
+        <constructor-arg name="destino" value="Madrid"/>
+        <constructor-arg name="tren" ref="Ave"/>
+        <constructor-arg name="pasajeros">
+            <set>
+                <ref bean="p1"/>
+                <ref bean="p2"/>
+                <ref bean="p3"/>
+            </set>
+        </constructor-arg>
+    </bean>
+
+</beans>
